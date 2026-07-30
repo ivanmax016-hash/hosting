@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyra Studio — Precision editing, engineered.</title>
+<link rel="stylesheet" href="css/nyra.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header id="topbar">
+    <div id="brand">
+      <div class="mark">NYRA<b>·</b>STUDIO</div>
+      <div class="sub">Cut with intent</div>
+    </div>
+    <input id="project-name" value="Untitled Project" spellcheck="false">
+    <button class="btn ghost sm" id="btn-undo" title="Undo (Ctrl+Z)">↩ Undo</button>
+    <button class="btn ghost sm" id="btn-redo" title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
+    <div class="spacer"></div>
+    <div class="tc"><b id="tc-cur">00:00:00.00</b> / <span id="tc-dur">00:00:00.00</span></div>
+    <select id="aspect-select" class="btn sm" title="Aspect ratio preset" style="background:var(--nyra-bg-lv2)">
+      <option value="1920x1080">16:9 · 1080p</option>
+      <option value="1080x1920">9:16 · Reels/Shorts</option>
+      <option value="1080x1080">1:1 · Square</option>
+      <option value="1080x1350">4:5 · Portrait</option>
+    </select>
+    <button class="btn sm" id="btn-settings">Settings</button>
+    <button class="btn primary sm" id="btn-export">Export</button>
+  </header>
+
+  <!-- ======================= LEFT RAIL ======================= -->
+  <nav id="rail"></nav>
+
+  <!-- ======================= PANEL ======================= -->
+  <aside id="panel">
+    <div class="panel-head"><h2 id="panel-title">Media</h2></div>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <!-- ======================= STAGE ======================= -->
+  <main id="stage">
+    <div id="viewport">
+      <div id="preview-wrap">
+        <canvas id="preview-canvas" width="1920" height="1080"></canvas>
+        <div id="preview-badge">Preview · single-layer compositor</div>
+      </div>
+    </div>
+    <div id="transport">
+      <button class="transport-btn" id="t-start" title="Go to start (Home)">⏮</button>
+      <button class="transport-btn" id="t-back" title="Back 1 frame (←)">◀︎</button>
+      <button class="transport-btn play" id="t-play" title="Play/Pause (Space)">▶</button>
+      <button class="transport-btn" id="t-fwd" title="Forward 1 frame (→)">▶︎</button>
+      <button class="transport-btn" id="t-end" title="Go to end (End)">⏭</button>
+      <button class="transport-btn" id="t-safe" title="Toggle social safe-zone guides" style="margin-left:14px;font-size:11px">▣</button>
+    </div>
+  </main>
+
+  <!-- ======================= INSPECTOR ======================= -->
+  <aside id="inspector">
+    <div class="panel-head"><h2>Inspector</h2></div>
+    <div class="panel-body" id="inspector-body">
+      <div class="insp-empty">Select a clip on the timeline<br>to edit its properties.</div>
+    </div>
+  </aside>
+
+  <!-- ======================= TIMELINE ======================= -->
+  <section id="timeline">
+    <div id="tl-height-grip" title="Drag to resize the timeline area"></div>
+    <div id="tl-toolbar">
+      <button class="btn ghost sm" id="tl-split" title="Split at playhead (S)">✂ Split</button>
+      <button class="btn ghost sm" id="tl-dup" title="Duplicate (Ctrl+D)">⧉ Duplicate</button>
+      <button class="btn ghost sm danger" id="tl-del" title="Delete (Del)">✕ Delete</button>
+      <button class="btn ghost sm danger" id="tl-rdel" title="Ripple delete — remove and close the gap (Shift+Del)">⇤ Ripple</button>
+      <div class="sep"></div>
+      <button class="btn ghost sm" id="tl-gaps" title="Close all gaps on the selected clip's track">⇥ Close gaps</button>
+      <button class="btn ghost sm" id="tl-marker" title="Add marker at playhead (M)">▾ Marker</button>
+      <button class="btn ghost sm" id="tl-duck" title="Auto-lower music under video audio (ducking)">⛛ Duck music</button>
+      <div class="sep"></div>
+      <button class="btn ghost sm" id="tl-snap" title="Toggle snapping">⌗ Snap: <b style="color:var(--nyra-accent)">on</b></button>
+      <button class="btn ghost sm" id="tl-addtrack" title="Add track">+ Track</button>
+      <div class="spacer"></div>
+      <button class="btn ghost sm" id="tl-fit" title="Zoom to fit the whole edit">⤢ Fit</button>
+      <span style="font-size:10px;color:var(--nyra-text-muted)">zoom</span>
+      <input type="range" id="tl-zoom" min="8" max="240" value="56">
+    </div>
+    <div id="tl-scroll">
+      <div id="tl-inner">
+        <div id="tl-ruler"></div>
+        <div id="tl-tracks"></div>
+        <div id="tl-playhead" style="left:130px"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal + toasts -->
+<div id="modal-backdrop"><div id="modal"></div></div>
+<div id="toasts"></div>
+<input type="file" id="file-input" multiple accept="video/*,audio/*,image/*" style="display:none">
+
+<script src="js/db.js"></script>
+<script src="js/model.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/features.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/media.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/inspector.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/pro.js"></script>
+<script src="js/autoedit.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
