@@ -1,0 +1,100 @@
+/* ============================================================
+   NYRA STUDIO — Theme: Cold Precision + Luxury
+   Palette: near-black graphite base, champagne-gold accent,
+   layered "elevation" levels for depth instead of flat panels.
+   ============================================================ */
+
+:root {
+  /* Base surfaces — cold, graphite, layered depth (lv-0 darkest -> lv-3 lightest) */
+  --nyra-bg-lv0: #08090b;   /* app background, deepest */
+  --nyra-bg-lv1: #101216;   /* panels */
+  --nyra-bg-lv2: #16181d;   /* cards, dropzones */
+  --nyra-bg-lv3: #1e2127;   /* hover / active surfaces */
+
+  --nyra-border: #262a31;
+  --nyra-border-soft: #1a1d22;
+
+  /* Text */
+  --nyra-text-primary: #eceef1;
+  --nyra-text-secondary: #8b909c;
+  --nyra-text-muted: #565b66;
+
+  /* Luxury accent — champagne gold, used sparingly for precision/emphasis */
+  --nyra-accent: #cba765;
+  --nyra-accent-bright: #e6c98a;
+  --nyra-accent-dim: #8a7449;
+
+  /* Functional colors */
+  --nyra-danger: #d9695f;
+  --nyra-success: #6fae8c;
+  --nyra-info: #6b8fc9;
+
+  /* Typography */
+  --nyra-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nyra-font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+  /* Spacing scale */
+  --nyra-space-1: 4px;
+  --nyra-space-2: 8px;
+  --nyra-space-3: 12px;
+  --nyra-space-4: 16px;
+  --nyra-space-5: 24px;
+  --nyra-space-6: 32px;
+
+  /* Radii — sharp-ish, precision feel, not overly rounded */
+  --nyra-radius-sm: 3px;
+  --nyra-radius-md: 6px;
+  --nyra-radius-lg: 10px;
+
+  /* Shadows for elevation levels */
+  --nyra-shadow-lv1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --nyra-shadow-lv2: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --nyra-shadow-glow: 0 0 0 1px rgba(203, 167, 101, 0.15);
+
+  --nyra-transition-fast: 120ms ease;
+  --nyra-transition-med: 220ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--nyra-bg-lv0);
+  color: var(--nyra-text-primary);
+  font-family: var(--nyra-font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: 52px 1fr 220px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app[hidden] {
+  display: none;
+}
+
+::selection {
+  background: var(--nyra-accent-dim);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--nyra-bg-lv1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--nyra-border);
+  border-radius: var(--nyra-radius-sm);
+}
